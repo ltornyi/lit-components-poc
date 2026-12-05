@@ -53,6 +53,10 @@ when finished. Sign-out also returns to the redirect bridge, so the popup can
 close without loading the playground. The host acquires tokens silently first
 and requests interactive authentication when required.
 
+After signing in, use the [Work IQ chat](workiq-chat.md) to create a
+conversation and send a prompt. These are real API calls and may incur
+usage-based charges.
+
 To check the playground without starting the development server:
 
 ```bash
@@ -62,5 +66,4 @@ npm test
 npm run build
 ```
 
-The library entry point is currently empty. The page does not yet make API
-calls; the components will be added in the next step.
+The Dataverse contact lookup will be added in a later step.

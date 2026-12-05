@@ -1,8 +1,9 @@
 # Lit library setup
 
 The library is in `packages/lit-components`. It is an ES module package built
-with TypeScript and includes Lit as a runtime dependency. Its entry point is
-currently empty; the Work IQ and Dataverse components will be added later.
+with TypeScript and includes Lit as a runtime dependency. It currently exports
+the [Work IQ chat component](workiq-chat.md); the Dataverse component will be
+added later.
 
 ## Prerequisites
 
@@ -24,6 +25,7 @@ From the repository root:
 cd packages/lit-components
 npm ci
 npm run typecheck
+npm test
 npm run build
 ```
 

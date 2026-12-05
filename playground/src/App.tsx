@@ -1,8 +1,20 @@
 import { InteractionStatus } from '@azure/msal-browser'
 import { useMsal } from '@azure/msal-react'
 import { useState } from 'react'
+import type { WorkIqChat } from '../../packages/lit-components/src/index.ts'
 import { acquireResourceToken, type PlaygroundConfig, type Resource } from './auth.ts'
 import './App.css'
+
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements {
+      'workiq-chat': import('react').DetailedHTMLProps<import('react').HTMLAttributes<WorkIqChat>, WorkIqChat> & {
+        accountId: string
+        getAccessToken: () => Promise<string>
+      }
+    }
+  }
+}
 
 function App({ config }: { config: PlaygroundConfig }) {
   const { instance, inProgress } = useMsal()
@@ -69,7 +81,14 @@ function App({ config }: { config: PlaygroundConfig }) {
       {inProgress !== InteractionStatus.None && <p role="status">Initializing or authenticating...</p>}
       {message && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}
-      <p>The Work IQ and Dataverse components will be added in the next step.</p>
+      {account && (
+        <workiq-chat
+          key={account.homeAccountId}
+          accountId={account.homeAccountId}
+          getAccessToken={() => acquireResourceToken(instance, account, 'workiq', config.dataverseOrigin)}
+        />
+      )}
+      <p>The Dataverse component will be added in the next step.</p>
     </main>
   )
 }
