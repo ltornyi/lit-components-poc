@@ -12,10 +12,10 @@ registration and separate access tokens for the two APIs.
 2. [Set up the Lit component library](docs/lit-library-setup.md).
 3. [Run the local React and TypeScript playground](docs/playground-setup.md)
    using library source.
-4. Add MSAL authentication to the playground, with separate API tokens.
+4. Configure playground MSAL authentication and acquire separate API tokens.
 5. Implement and test the components against the real APIs.
 6. Publish the library to local Verdaccio and install it in a separate demo app.
 7. Verify the published package against both APIs and document the workflow.
 
-The playground is scaffolded; authentication, components, and the demo will
+The playground supports sign-in and token checks; the components and demo will
 be added in later steps.

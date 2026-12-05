@@ -39,22 +39,22 @@ than creating a duplicate. Application display names are not unique.
 
 ## 3. Create the SPA registration
 
-The following command creates a single-tenant registration with the planned
-local demo redirect URI. It uses Microsoft Graph because the Azure CLI app
+The following command creates a single-tenant registration with the local
+playground's redirect bridge URI. It uses Microsoft Graph because the Azure CLI app
 creation command does not expose the SPA redirect URI setting directly.
 
 ```bash
 az rest --method post \
   --url https://graph.microsoft.com/v1.0/applications \
   --headers Content-Type=application/json \
-  --body '{"displayName":"Lit Components PoC","signInAudience":"AzureADMyOrg","spa":{"redirectUris":["http://localhost:5173/"]}}' \
+  --body '{"displayName":"Lit Components PoC","signInAudience":"AzureADMyOrg","spa":{"redirectUris":["http://localhost:5173/redirect.html"]}}' \
   --query '{displayName:displayName,appId:appId,signInAudience:signInAudience,spa:spa,requiredResourceAccess:requiredResourceAccess}' \
   -o json
 ```
 
-Save the returned `appId` (the application/client ID) for the demo
-configuration. If the demo uses a different origin, add its exact redirect URI
-to the registration's SPA platform configuration.
+Save the returned `appId` (the application/client ID) for the playground
+configuration. If another host uses a different redirect URI, add its exact
+URI to the registration's SPA platform configuration.
 
 ## 4. Verify the registration
 
@@ -66,9 +66,15 @@ az ad app show --id <client-id> \
   -o json
 ```
 
-Check that `signInAudience` is `AzureADMyOrg`, the SPA redirect URI is
-`http://localhost:5173/`, and `requiredResourceAccess` is empty before adding
-the permissions below.
+Check that `signInAudience` is `AzureADMyOrg`, the SPA redirect URIs include
+`http://localhost:5173/redirect.html`, and
+`requiredResourceAccess` is empty before adding the permissions below. If you
+created the registration before the bridge URI was added, add
+`http://localhost:5173/redirect.html` under **Authentication** > **Single-page
+application** in the Azure portal, preserving any existing redirect URIs.
+The playground uses `/redirect.html` for both sign-in and sign-out. An
+existing root URI (`http://localhost:5173/`) is not required by the current
+playground; remove it only if no other application or flow uses it.
 
 ## 5. Add delegated API permissions
 
