@@ -9,9 +9,12 @@ registration and separate access tokens for the two APIs.
 
 1. [Configure the Entra app registration](docs/entra-app-registration.md),
    delegated permissions, consent, and Dataverse access.
-2. Build the Lit component library.
-3. Publish the library to a local Verdaccio registry and install it in the demo.
-4. Configure host authentication and verify both components end to end.
+2. [Set up the Lit component library](docs/lit-library-setup.md).
+3. Create a local React and TypeScript playground that imports library source.
+4. Add MSAL authentication to the playground, with separate API tokens.
+5. Implement and test the components against the real APIs.
+6. Publish the library to local Verdaccio and install it in a separate demo app.
+7. Verify the published package against both APIs and document the workflow.
 
-The library and demo are planned; their setup instructions will be added as
-they are implemented.
+The playground, components, and demo are planned; their setup instructions will
+be added as they are implemented.
