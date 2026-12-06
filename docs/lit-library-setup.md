@@ -40,5 +40,6 @@ npm pack --dry-run
 
 This builds the library and lists the files that would be published, without
 publishing or creating a tarball. The package should contain the built entry
-point, its declaration, the package manifest, and the license. Verdaccio
-publishing and the separate demo app will be covered in a later step.
+point, its declaration, the package manifest, and the license. See the
+[publishing guide](library-publishing.md) for versioning and Verdaccio
+publication. The separate demo app will be covered in a later step.

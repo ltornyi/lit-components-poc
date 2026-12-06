@@ -1,0 +1,17 @@
+services:
+  verdaccio:
+    image: verdaccio/verdaccio:6.10.3
+    ports:
+      - "127.0.0.1:4873:4873"
+    volumes:
+      - verdaccio-storage:/verdaccio/storage
+      - ./verdaccio/config.yaml:/verdaccio/conf/config.yaml:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://127.0.0.1:4873/-/ping || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  verdaccio-storage:
