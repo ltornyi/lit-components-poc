@@ -16,9 +16,9 @@ registration and separate access tokens for the two APIs.
 5. Test the components against the real APIs: [Work IQ chat](docs/workiq-chat.md)
    and [Dataverse contact lookup](docs/dataverse-contact-lookup.md).
 6. [Set up local Verdaccio](docs/verdaccio-setup.md) and
-   [publish the library](docs/library-publishing.md), then install it in a
-   separate demo app.
-7. Verify the published package against both APIs and document the workflow.
+   [publish the library](docs/library-publishing.md).
+7. [Run the separate demo](docs/demo-setup.md) and verify the published
+   package against both APIs.
 
-The playground supports sign-in and both components; the separate demo app will
-be added in a later step.
+The playground imports library source directly; the separate demo installs the
+published package from Verdaccio.

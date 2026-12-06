@@ -97,5 +97,6 @@ You can also open [Verdaccio](http://127.0.0.1:4873/) and search for the
 package. The manifest's `publishConfig` targets the local registry, and the
 command also specifies it explicitly.
 
-The separate demo will verify installation and behavior from the published
-package; it is not yet implemented.
+Use the [separate demo](demo-setup.md) to install and verify the published
+package. When publishing a new version, update the demo's dependency and
+lockfile explicitly as described in that guide.
