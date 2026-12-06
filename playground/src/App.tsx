@@ -1,7 +1,7 @@
 import { InteractionStatus } from '@azure/msal-browser'
 import { useMsal } from '@azure/msal-react'
-import { useState } from 'react'
-import type { WorkIqChat } from '../../packages/lit-components/src/index.ts'
+import { useState, type FormEvent } from 'react'
+import type { DataverseContactLookup, WorkIqChat } from '../../packages/lit-components/src/index.ts'
 import { acquireResourceToken, type PlaygroundConfig, type Resource } from './auth.ts'
 import './App.css'
 
@@ -10,6 +10,12 @@ declare module 'react' {
     interface IntrinsicElements {
       'workiq-chat': import('react').DetailedHTMLProps<import('react').HTMLAttributes<WorkIqChat>, WorkIqChat> & {
         accountId: string
+        getAccessToken: () => Promise<string>
+      }
+      'dataverse-contact-lookup': import('react').DetailedHTMLProps<import('react').HTMLAttributes<DataverseContactLookup>, DataverseContactLookup> & {
+        environmentUrl: string
+        keyColumn: string
+        keyValue: string
         getAccessToken: () => Promise<string>
       }
     }
@@ -82,14 +88,47 @@ function App({ config }: { config: PlaygroundConfig }) {
       {message && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}
       {account && (
-        <workiq-chat
-          key={account.homeAccountId}
-          accountId={account.homeAccountId}
-          getAccessToken={() => acquireResourceToken(instance, account, 'workiq', config.dataverseOrigin)}
-        />
+        <>
+          <workiq-chat
+            key={`chat:${account.homeAccountId}`}
+            accountId={account.homeAccountId}
+            getAccessToken={() => acquireResourceToken(instance, account, 'workiq', config.dataverseOrigin)}
+          />
+          <ContactSearch
+            key={`contact:${account.homeAccountId}`}
+            config={config}
+            getAccessToken={() => acquireResourceToken(instance, account, 'dataverse', config.dataverseOrigin)}
+          />
+        </>
       )}
-      <p>The Dataverse component will be added in the next step.</p>
     </main>
+  )
+}
+
+function ContactSearch({ config, getAccessToken }: { config: PlaygroundConfig; getAccessToken: () => Promise<string> }) {
+  const [draft, setDraft] = useState('')
+  const [search, setSearch] = useState({ value: '', sequence: 0 })
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (draft.length > 0) setSearch((previous) => ({ value: draft, sequence: previous.sequence + 1 }))
+  }
+
+  return (
+    <section className="contact-search" aria-label="Search for a contact">
+      <form onSubmit={submit}>
+        <label htmlFor="contact-key">Contact key</label>
+        <input id="contact-key" value={draft} onChange={(event) => setDraft(event.target.value)} />
+        <button type="submit" disabled={draft.length === 0}>Search</button>
+      </form>
+      <dataverse-contact-lookup
+        key={search.sequence}
+        environmentUrl={config.dataverseOrigin}
+        keyColumn={config.contactKeyColumn}
+        keyValue={search.value}
+        getAccessToken={getAccessToken}
+      />
+    </section>
   )
 }
 

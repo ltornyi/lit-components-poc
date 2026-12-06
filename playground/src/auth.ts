@@ -29,7 +29,12 @@ export function readConfig() {
     throw new Error('VITE_DATAVERSE_URL must be an HTTPS origin without a path, query, or credentials.')
   }
 
-  return { clientId, tenantId, dataverseOrigin: url.origin }
+  return {
+    clientId,
+    tenantId,
+    dataverseOrigin: url.origin,
+    contactKeyColumn: import.meta.env.VITE_DATAVERSE_CONTACT_KEY?.trim() ?? '',
+  }
 }
 
 export type PlaygroundConfig = ReturnType<typeof readConfig>

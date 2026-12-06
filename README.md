@@ -13,10 +13,10 @@ registration and separate access tokens for the two APIs.
 3. [Run the local React and TypeScript playground](docs/playground-setup.md)
    using library source.
 4. Configure playground MSAL authentication and acquire separate API tokens.
-5. Implement and test the components against the real APIs: [Work IQ chat](docs/workiq-chat.md),
-   followed by the Dataverse contact lookup.
+5. Test the components against the real APIs: [Work IQ chat](docs/workiq-chat.md)
+   and [Dataverse contact lookup](docs/dataverse-contact-lookup.md).
 6. Publish the library to local Verdaccio and install it in a separate demo app.
 7. Verify the published package against both APIs and document the workflow.
 
-The playground supports sign-in and the Work IQ chat; the Dataverse component
-and demo will be added in later steps.
+The playground supports sign-in and both components; the separate demo app will
+be added in a later step.

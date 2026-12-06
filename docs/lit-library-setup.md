@@ -2,8 +2,8 @@
 
 The library is in `packages/lit-components`. It is an ES module package built
 with TypeScript and includes Lit as a runtime dependency. It currently exports
-the [Work IQ chat component](workiq-chat.md); the Dataverse component will be
-added later.
+the [Work IQ chat](workiq-chat.md) and
+[Dataverse contact lookup](dataverse-contact-lookup.md) components.
 
 ## Prerequisites
 

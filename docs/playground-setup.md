@@ -25,8 +25,9 @@ cp .env.example .env.local
 ```
 
 In `playground/.env.local`, set `VITE_ENTRA_CLIENT_ID`,
-`VITE_ENTRA_TENANT_ID`, and `VITE_DATAVERSE_URL` to the app client ID, tenant
-ID, and HTTPS Dataverse environment origin respectively. For example, the
+`VITE_ENTRA_TENANT_ID`, `VITE_DATAVERSE_URL`, and `VITE_DATAVERSE_CONTACT_KEY`
+to the app client ID, tenant ID, HTTPS Dataverse environment origin, and
+contact alternate-key column logical name respectively. For example, the
 environment URL has the form `https://<organization>.crm.dynamics.com` with
 no API path. Do not put secrets or access tokens in this file: Vite exposes
 `VITE_` variables to the browser. The local file is ignored by Git.
@@ -57,6 +58,10 @@ After signing in, use the [Work IQ chat](workiq-chat.md) to create a
 conversation and send a prompt. These are real API calls and may incur
 usage-based charges.
 
+Use **Contact key** and **Search** to test the
+[Dataverse contact lookup](dataverse-contact-lookup.md) with an existing key
+and a non-existent key. The Dataverse calls use the signed-in user's access.
+
 To check the playground without starting the development server:
 
 ```bash
@@ -65,5 +70,3 @@ npm run lint
 npm test
 npm run build
 ```
-
-The Dataverse contact lookup will be added in a later step.
